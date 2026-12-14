@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator</title>
+<style>
+  :root{color-scheme:light dark}
+  body{font-family:system-ui,sans-serif;max-width:20rem;margin:3rem auto;padding:0 1rem}
+  input,button{font:inherit;padding:.6rem;width:100%;box-sizing:border-box;margin:.25rem 0}
+  .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+  output{display:block;font-size:2rem;margin-top:1rem;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Calculator</h1>
+<input id="a" type="number" step="any" placeholder="First number" aria-label="First number">
+<input id="b" type="number" step="any" placeholder="Second number" aria-label="Second number">
+<div class="ops">
+  <button data-op="add" aria-label="Add">+</button>
+  <button data-op="subtract" aria-label="Subtract">−</button>
+  <button data-op="multiply" aria-label="Multiply">×</button>
+  <button data-op="divide" aria-label="Divide">÷</button>
+</div>
+<output id="out" aria-live="polite"></output>
+<script>
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll('[data-op]').forEach(btn => btn.onclick = async () => {
+    if ($('a').value === '' || $('b').value === '') { $('out').textContent = 'Enter both numbers'; return; }
+    const query = new URLSearchParams({ a: $('a').value, b: $('b').value });
+    try {
+      const data = await (await fetch(`/api/${btn.dataset.op}?${query}`)).json();
+      $('out').textContent = data.error ?? data.result;
+    } catch { $('out').textContent = 'Could not reach the server'; }
+  });
+</script>
+</body>
+</html>
