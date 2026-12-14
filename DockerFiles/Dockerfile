@@ -19,3 +19,5 @@ COPY --from=build /app/target/calculator.jar app.jar
 
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
+# to run the application, use the following command:
+# docker build -t calculator-app .
